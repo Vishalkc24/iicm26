@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IICM ’26 · Event Schedule · IISc Bengaluru</title>
+  <meta name="description" content="Official event schedule for IICM ’26 at the Indian Institute of Science, Bengaluru — 20 to 23 December 2026.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="IICM ’26 · Event Schedule">
+  <meta property="og:description" content="20–23 December 2026 · Indian Institute of Science, Bengaluru">
+  <meta property="og:image" content="assets/logo.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3E%2726%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#schedule">Skip to schedule</a>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar__in">
+      <a href="#top" class="brand" aria-label="IICM ’26 home">
+        <span class="brand__mark">’26</span>
+        <span class="brand__txt">IICM</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#multiday">Multi-day</a>
+        <a href="#venues">Venues</a>
+      </nav>
+      <a class="btn btn--sm btn--dark" href="#schedule"><i data-lucide="calendar-days"></i><span>View schedule</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow"><i data-lucide="landmark"></i> Indian Institute of Science, Bengaluru</p>
+          <h1>IICM <span>’26</span></h1>
+          <p class="lead">Four days of music, dance, theatre, literature and the visual arts. Find every event, time and venue in one place.</p>
+
+          <ul class="facts">
+            <li><i data-lucide="calendar-days"></i><div><strong>20 – 23 December 2026</strong><small>Sunday to Wednesday</small></div></li>
+            <li><i data-lucide="map-pin"></i><div><strong>IISc Campus, Bengaluru</strong><small>Big hall · JNT · SDA &amp; more</small></div></li>
+            <li><i data-lucide="ticket"></i><div><strong><span id="evCount">0</span> sessions</strong><small>Across <span id="catCount">0</span> categories</small></div></li>
+          </ul>
+
+          <div class="hero__cta">
+            <a class="btn btn--dark" href="#schedule"><i data-lucide="clock"></i><span>Explore schedule</span></a>
+            <a class="btn btn--ghost" href="#multiday"><i data-lucide="layers"></i><span>Multi-day events</span></a>
+          </div>
+        </div>
+
+        <div class="hero__art">
+          <div class="logo-card">
+            <img src="assets/logo.jpg" alt="IICM ’26 logo — Indian Institute of Science, Bengaluru" width="900" height="750" fetchpriority="high">
+          </div>
+          <div class="countdown" id="countdown" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><i data-lucide="calendar-clock"></i> Programme</p>
+          <h2>Event Schedule</h2>
+          <p class="muted">Select a day, filter by category, or search for a specific event. Times are in IST.</p>
+        </header>
+
+        <div class="daytabs" role="tablist" aria-label="Select day" id="dayTabs"></div>
+
+        <div class="toolbar">
+          <label class="search">
+            <i data-lucide="search"></i>
+            <input id="q" type="search" placeholder="Search events or venues" autocomplete="off" aria-label="Search events or venues">
+          </label>
+          <div class="toolbar__r">
+            <label class="switch" title="Show stage markings and sound checks">
+              <input type="checkbox" id="showReh" checked>
+              <span class="switch__ui" aria-hidden="true"></span>
+              <span>Rehearsals</span>
+            </label>
+            <div class="seg" role="group" aria-label="View">
+              <button type="button" data-view="agenda" aria-pressed="true"><i data-lucide="layout-list"></i><span>Agenda</span></button>
+              <button type="button" data-view="timeline" aria-pressed="false"><i data-lucide="chart-gantt"></i><span>Timeline</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+
+        <div class="dayhead" id="dayHead"></div>
+        <div id="view" class="view" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MULTI-DAY -->
+    <section class="section section--tint" id="multiday">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><i data-lucide="layers"></i> Ongoing</p>
+          <h2>Multi-day Events</h2>
+          <p class="muted">These run alongside the daily programme.</p>
+        </header>
+        <div class="cards" id="multiCards"></div>
+      </div>
+    </section>
+
+    <!-- VENUES -->
+    <section class="section" id="venues">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><i data-lucide="map-pin"></i> Where</p>
+          <h2>Venues</h2>
+          <p class="muted">Tap a venue to see everything happening there.</p>
+        </header>
+        <div class="venues" id="venueList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__brand">
+        <img src="assets/logo.jpg" alt="" width="64" height="53">
+        <div><strong>IICM ’26</strong><small>Indian Institute of Science, Bengaluru</small></div>
+      </div>
+      <p class="muted small">Schedule is subject to change. Venues marked <span class="tag tag--tbc">TBC</span> are yet to be confirmed.</p>
+      <a class="totop" href="#top" aria-label="Back to top"><i data-lucide="arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
