@@ -155,18 +155,38 @@
     }).join("");
   }
 
+  /* Countdown to the opening of Day 1 (9:00 AM IST) */
+  var START = Date.parse("2026-12-20T09:00:00+05:30");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function unit(v, l, k) { return '<div class="cd__u"><span class="cd__n" data-k="' + k + '">' + v + '</span><small>' + l + "</small></div>"; }
+
   function renderCountdown() {
-    var el = $("#countdown"), today = istToday();
-    var first = dayStamp(D.days[0]), last = dayStamp(D.days[D.days.length - 1]);
-    if (today < first) {
-      var n = Math.round((first - today) / 86400000);
-      el.innerHTML = icon("hourglass") + "<span><b>" + n + "</b> " + (n === 1 ? "day" : "days") + " to go</span>";
-      el.hidden = false;
-    } else if (today <= last) {
-      var d = D.days.filter(function (x) { return dayStamp(x) === today; })[0];
-      el.innerHTML = icon("radio") + "<span>Happening now · <b>" + d.label + "</b></span>";
-      el.hidden = false;
+    var el = $("#countdown"), built = false, timer;
+    function tick() {
+      var diff = START - Date.now();
+      if (diff <= 0) {
+        clearInterval(timer);
+        var today = istToday(), d = D.days.filter(function (x) { return dayStamp(x) === today; })[0];
+        if (d) { el.className = "countdown countdown--live"; el.innerHTML = icon("radio") + "<span>Happening now · <b>" + d.label + "</b></span>"; el.hidden = false; if (window.lucide) window.lucide.createIcons(); }
+        else el.hidden = true;
+        return;
+      }
+      var t = Math.floor(diff / 1000), vals = {
+        d: pad(Math.floor(t / 86400)), h: pad(Math.floor(t % 86400 / 3600)), m: pad(Math.floor(t % 3600 / 60)), s: pad(t % 60)
+      };
+      if (!built) {
+        el.className = "countdown";
+        el.innerHTML = '<p class="cd__t">' + icon("hourglass") + "Event begins in</p>" +
+          '<div class="cd__row">' + unit(vals.d, "Days", "d") + '<span class="cd__sep">:</span>' + unit(vals.h, "Hours", "h") +
+          '<span class="cd__sep">:</span>' + unit(vals.m, "Minutes", "m") + '<span class="cd__sep">:</span>' + unit(vals.s, "Seconds", "s") + "</div>";
+        el.hidden = false; built = true;
+        if (window.lucide) window.lucide.createIcons();
+      } else {
+        for (var k in vals) { var n = el.querySelector('[data-k="' + k + '"]'); if (n && n.textContent !== vals[k]) n.textContent = vals[k]; }
+      }
     }
+    tick();
+    timer = setInterval(tick, 1000);
   }
 
   /* ---------- Events ---------- */
