@@ -234,6 +234,50 @@
     });
   }
 
+  /* ---------- Clean URL routing (no #) ---------- */
+  var ROUTES = { about: "about", schedule: "schedule", "multi-day": "multiday", venues: "venues" };
+  var SLUG_RE = /(about|schedule|multi-day|venues)\/?$/;
+  var BASE = location.pathname.replace(SLUG_RE, "");
+  function slugOf(id) { for (var k in ROUTES) if (ROUTES[k] === id) return k; return ""; }
+  function goTo(slug, push) {
+    var url = BASE + slug;
+    if (push && location.pathname !== url) history.pushState({ slug: slug }, "", url);
+    var el = slug ? document.getElementById(ROUTES[slug]) : null;
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function initRouter() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest("a[href]");
+      if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+      var h = a.getAttribute("href");
+      if (h === "./") { ev.preventDefault(); goTo("", true); }
+      else if (ROUTES.hasOwnProperty(h)) { ev.preventDefault(); goTo(h, true); }
+      else if (h === "#top") { ev.preventDefault(); goTo("", true); }
+    });
+    window.addEventListener("popstate", function () {
+      var m = location.pathname.match(SLUG_RE); goTo(m ? m[1] : "", false);
+    });
+    /* Arrived via 404.html redirect, or a direct load of /about etc. */
+    var slug = null;
+    try { slug = sessionStorage.getItem("iicm_slug"); sessionStorage.removeItem("iicm_slug"); } catch (e) {}
+    if (slug && ROUTES.hasOwnProperty(slug)) {
+      history.replaceState({ slug: slug }, "", BASE + slug);
+      setTimeout(function () { var el = document.getElementById(ROUTES[slug]); if (el) el.scrollIntoView({ block: "start" }); }, 60);
+    }
+    /* Keep the address bar in sync while scrolling */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var sl = slugOf(en.target.id), url = BASE + sl;
+          if (location.pathname !== url) history.replaceState({ slug: sl }, "", url);
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["about", "schedule", "multiday", "venues"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    }
+  }
+
   /* ---------- Init ---------- */
   function init() {
     var today = istToday();
@@ -245,7 +289,7 @@
     var cats = {}; D.events.forEach(function (e) { cats[e.cat] = 1; });
     $("#catCount").textContent = Object.keys(cats).length;
 
-    renderTabs(); renderChips(); renderMulti(); renderVenues(); renderCountdown(); bind(); render();
+    renderTabs(); renderChips(); renderMulti(); renderVenues(); renderCountdown(); bind(); render(); initRouter();
     if (window.lucide) window.lucide.createIcons();
   }
   init();

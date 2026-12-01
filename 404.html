@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IICM ’26</title>
+<script>
+  /* Clean-URL support for GitHub Pages: /about, /schedule, /multi-day, /venues */
+  (function () {
+    var re = /(about|schedule|multi-day|venues)\/?$/, m = location.pathname.match(re);
+    if (m) {
+      try { sessionStorage.setItem("iicm_slug", m[1]); } catch (e) {}
+      location.replace(location.pathname.replace(re, "") + location.search);
+    }
+  })();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbfaf7;color:#14213d;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}
+  h1{font-family:Georgia,serif;font-size:3rem;margin:0 0 8px}
+  p{color:#667085;margin:0 0 20px}
+  a{display:inline-block;background:#14213d;color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:600}
+</style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>The page you are looking for doesn’t exist.</p>
+    <a id="home" href="./">Back to IICM ’26</a>
+  </main>
+  <script>
+    /* Point "home" at the site root even from nested paths */
+    var parts = location.pathname.split("/").filter(Boolean);
+    document.getElementById("home").href = "/" + (parts[0] && parts[0] !== "index.html" ? parts[0] + "/" : "");
+  </script>
+</body>
+</html>
