@@ -235,8 +235,8 @@
   }
 
   /* ---------- Clean URL routing (no #) ---------- */
-  var ROUTES = { about: "about", schedule: "schedule", "multi-day": "multiday", venues: "venues" };
-  var SLUG_RE = /(about|schedule|multi-day|venues)\/?$/;
+  var ROUTES = { about: "about", schedule: "schedule", "multi-day": "multiday", venues: "venues", register: "register" };
+  var SLUG_RE = /(about|schedule|multi-day|venues|register)\/?$/;
   var BASE = location.pathname.replace(SLUG_RE, "");
   function slugOf(id) { for (var k in ROUTES) if (ROUTES[k] === id) return k; return ""; }
   function goTo(slug, push) {
@@ -274,7 +274,7 @@
           if (location.pathname !== url) history.replaceState({ slug: sl }, "", url);
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      ["about", "schedule", "multiday", "venues"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      ["about", "schedule", "multiday", "venues", "register"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     }
   }
 

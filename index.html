@@ -29,8 +29,9 @@
         <a href="schedule">Schedule</a>
         <a href="multi-day">Multi-day</a>
         <a href="venues">Venues</a>
+        <a href="register">Register</a>
       </nav>
-      <a class="btn btn--sm btn--dark" href="schedule"><i data-lucide="calendar-days"></i><span>View schedule</span></a>
+      <a class="btn btn--sm btn--gold" href="register"><i data-lucide="user-plus"></i><span>Register</span></a>
     </div>
   </header>
 
@@ -50,9 +51,11 @@
           </ul>
 
           <div class="hero__cta">
+            <a class="btn btn--gold" href="register"><i data-lucide="user-plus"></i><span>Register now</span></a>
             <a class="btn btn--dark" href="schedule"><i data-lucide="clock"></i><span>Explore schedule</span></a>
             <a class="btn btn--ghost" href="multi-day"><i data-lucide="layers"></i><span>Multi-day events</span></a>
           </div>
+          <a class="dl-link" href="assets/forms/IICM-2026-Registration-and-Undertaking-Form.docx" download><i data-lucide="file-down"></i><span>Download registration &amp; undertaking form</span></a>
         </div>
 
         <div class="hero__art">
@@ -123,6 +126,149 @@
         <div class="venues" id="venueList"></div>
       </div>
     </section>
+
+    <!-- REGISTER -->
+    <section class="section section--tint" id="register">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><i data-lucide="user-plus"></i> Join us</p>
+          <h2>Contingent Registration</h2>
+          <p class="muted">Download the form for your hard copy, then register your contingent online. Both are needed.</p>
+        </header>
+
+        <div class="reg-top">
+          <ol class="steps">
+            <li><span class="steps__n">1</span><div><strong>Download &amp; fill the form</strong><small>Registration and undertaking form (Word).</small></div></li>
+            <li><span class="steps__n">2</span><div><strong>Register online</strong><small>Enter your team details in the form below.</small></div></li>
+            <li><span class="steps__n">3</span><div><strong>Bring the hard copy</strong><small>Signed and stamped, on arrival at IISc.</small></div></li>
+          </ol>
+          <a class="dl-card" href="assets/forms/IICM-2026-Registration-and-Undertaking-Form.docx" download>
+            <span class="dl-card__ic"><i data-lucide="file-text"></i></span>
+            <span class="dl-card__t"><strong>Registration &amp; Undertaking Form</strong><small>Word document · .docx · print, sign &amp; bring a copy</small></span>
+            <span class="dl-card__b"><i data-lucide="download"></i><span>Download</span></span>
+          </a>
+        </div>
+
+        <div class="card reg" id="regCard">
+          <ol class="progress" id="progress" aria-label="Registration progress">
+            <li data-step="1"><span class="progress__dot"><i data-lucide="building-2"></i></span><span class="progress__l">Institute</span></li>
+            <li data-step="2"><span class="progress__dot"><i data-lucide="train-front"></i></span><span class="progress__l">Travel</span></li>
+            <li data-step="3"><span class="progress__dot"><i data-lucide="users"></i></span><span class="progress__l">Contingent</span></li>
+            <li data-step="4"><span class="progress__dot"><i data-lucide="clipboard-check"></i></span><span class="progress__l">Review</span></li>
+          </ol>
+
+          <form id="regForm" novalidate autocomplete="on">
+            <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+
+            <!-- Step 1 -->
+            <section class="step" data-step="1">
+              <h3 class="step__h"><i data-lucide="building-2"></i> General information</h3>
+              <div class="grid">
+                <label class="f f--full"><span class="f__l">Name of the institute *</span><input name="institute" required maxlength="120" autocomplete="organization"></label>
+              </div>
+
+              <fieldset class="fs">
+                <legend><i data-lucide="user-cog"></i> Head of the contingent <small>(admin side)</small></legend>
+                <div class="grid">
+                  <label class="f"><span class="f__l">Name *</span><input name="hName" required maxlength="80" autocomplete="name"></label>
+                  <label class="f"><span class="f__l">Designation *</span><input name="hDesig" required maxlength="80"></label>
+                  <label class="f"><span class="f__l">Phone number *</span><input name="hPhone" type="tel" inputmode="tel" required pattern="[0-9+\-\s]{10,15}" maxlength="15" placeholder="10-digit mobile" autocomplete="tel"></label>
+                  <label class="f"><span class="f__l">Email ID *</span><input name="hEmail" type="email" required maxlength="100" autocomplete="email"></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="fs">
+                <legend><i data-lucide="graduation-cap"></i> Cultural coordinator <small>(student side)</small></legend>
+                <div class="grid">
+                  <label class="f"><span class="f__l">Name *</span><input name="cName" required maxlength="80"></label>
+                  <label class="f"><span class="f__l">Designation *</span><input name="cDesig" required maxlength="80"></label>
+                  <label class="f"><span class="f__l">Phone number *</span><input name="cPhone" type="tel" inputmode="tel" required pattern="[0-9+\-\s]{10,15}" maxlength="15" placeholder="10-digit mobile"></label>
+                  <label class="f"><span class="f__l">Email ID *</span><input name="cEmail" type="email" required maxlength="100"></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="step" data-step="2" hidden>
+              <h3 class="step__h"><i data-lucide="train-front"></i> Travel details</h3>
+              <fieldset class="fs">
+                <legend><i data-lucide="log-in"></i> Arrival</legend>
+                <div class="grid grid--3">
+                  <label class="f"><span class="f__l">Date &amp; time *</span><input name="aDt" type="datetime-local" required></label>
+                  <label class="f"><span class="f__l">Train name &amp; number *</span><input name="aTrain" required maxlength="80" placeholder="e.g. Shatabdi 12007"></label>
+                  <label class="f"><span class="f__l">Arrival station *</span><input name="aStation" required maxlength="80" placeholder="e.g. KSR Bengaluru"></label>
+                </div>
+              </fieldset>
+              <fieldset class="fs">
+                <legend><i data-lucide="log-out"></i> Departure</legend>
+                <div class="grid grid--3">
+                  <label class="f"><span class="f__l">Date &amp; time *</span><input name="dDt" type="datetime-local" required></label>
+                  <label class="f"><span class="f__l">Train name &amp; number *</span><input name="dTrain" required maxlength="80"></label>
+                  <label class="f"><span class="f__l">Departure station *</span><input name="dStation" required maxlength="80"></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <!-- Step 3 -->
+            <section class="step" data-step="3" hidden>
+              <h3 class="step__h"><i data-lucide="users"></i> Contingent</h3>
+
+              <div class="size" aria-live="polite">
+                <i data-lucide="users-round"></i>
+                <div><small>Contingent size</small><strong id="sizeTotal">0</strong></div>
+                <span class="size__d"><b id="sizeMgr">0</b> manager(s) + <b id="sizeStu">0</b> student(s)</span>
+              </div>
+
+              <fieldset class="fs">
+                <legend><i data-lucide="briefcase"></i> Contingent manager(s)</legend>
+                <div class="rows" id="mgrRows"></div>
+                <button type="button" class="btn btn--ghost btn--sm" id="addMgr"><i data-lucide="plus"></i><span>Add manager</span></button>
+              </fieldset>
+
+              <fieldset class="fs">
+                <legend><i data-lucide="graduation-cap"></i> Students <small id="stuCount">0 / 84</small></legend>
+                <div class="rows" id="stuRows"></div>
+                <div class="rows__btns">
+                  <button type="button" class="btn btn--ghost btn--sm" id="addStu"><i data-lucide="plus"></i><span>Add student</span></button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="addStu5"><i data-lucide="copy-plus"></i><span>Add 5 rows</span></button>
+                </div>
+              </fieldset>
+            </section>
+
+            <!-- Step 4 -->
+            <section class="step" data-step="4" hidden>
+              <h3 class="step__h"><i data-lucide="clipboard-check"></i> Review &amp; submit</h3>
+              <div id="review" class="review"></div>
+              <label class="check">
+                <input type="checkbox" id="agree" required>
+                <span>I have read the undertaking form and, on behalf of the contingent, agree to abide by its terms. I will bring the signed hard copy on arrival.</span>
+              </label>
+            </section>
+
+            <p class="form-err" id="formErr" role="alert" hidden></p>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn--ghost" id="btnBack"><i data-lucide="arrow-left"></i><span>Back</span></button>
+              <span class="form-nav__mid"><button type="button" class="linkbtn" id="btnClear"><i data-lucide="eraser"></i> Clear form</button><small id="draftNote"></small></span>
+              <button type="button" class="btn btn--dark" id="btnNext"><span>Next</span><i data-lucide="arrow-right"></i></button>
+              <button type="submit" class="btn btn--gold" id="btnSubmit" hidden><i data-lucide="send"></i><span>Submit registration</span></button>
+            </div>
+          </form>
+
+          <div class="done" id="done" hidden>
+            <span class="done__ic"><i data-lucide="check"></i></span>
+            <h3>Registration received</h3>
+            <p class="muted" id="doneMsg">Thank you. Please keep your reference ID safe.</p>
+            <p class="refid">Reference ID <strong id="refId">—</strong></p>
+            <div class="done__btns">
+              <button type="button" class="btn btn--dark" id="btnReceipt"><i data-lucide="file-spreadsheet"></i><span>Download your copy</span></button>
+              <a class="btn btn--ghost" href="assets/forms/IICM-2026-Registration-and-Undertaking-Form.docx" download><i data-lucide="file-down"></i><span>Download form</span></a>
+              <button type="button" class="btn btn--ghost" id="btnAnother"><i data-lucide="rotate-ccw"></i><span>New registration</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -137,7 +283,9 @@
   </footer>
 
   <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/register.js"></script>
 </body>
 </html>
