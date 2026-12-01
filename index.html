@@ -169,7 +169,7 @@
                 <div class="grid">
                   <label class="f"><span class="f__l">Name *</span><input name="hName" required maxlength="80" autocomplete="name"></label>
                   <label class="f"><span class="f__l">Designation *</span><input name="hDesig" required maxlength="80"></label>
-                  <label class="f"><span class="f__l">Phone number *</span><input name="hPhone" type="tel" inputmode="tel" required pattern="[0-9+\-\s]{10,15}" maxlength="15" placeholder="10-digit mobile" autocomplete="tel"></label>
+                  <div class="f"><span class="f__l" id="hPhoneL">Phone number *</span><div class="phone" data-name="hPhone" role="group" aria-labelledby="hPhoneL"></div></div>
                   <label class="f"><span class="f__l">Email ID *</span><input name="hEmail" type="email" required maxlength="100" autocomplete="email"></label>
                 </div>
               </fieldset>
@@ -179,7 +179,7 @@
                 <div class="grid">
                   <label class="f"><span class="f__l">Name *</span><input name="cName" required maxlength="80"></label>
                   <label class="f"><span class="f__l">Designation *</span><input name="cDesig" required maxlength="80"></label>
-                  <label class="f"><span class="f__l">Phone number *</span><input name="cPhone" type="tel" inputmode="tel" required pattern="[0-9+\-\s]{10,15}" maxlength="15" placeholder="10-digit mobile"></label>
+                  <div class="f"><span class="f__l" id="cPhoneL">Phone number *</span><div class="phone" data-name="cPhone" role="group" aria-labelledby="cPhoneL"></div></div>
                   <label class="f"><span class="f__l">Email ID *</span><input name="cEmail" type="email" required maxlength="100"></label>
                 </div>
               </fieldset>

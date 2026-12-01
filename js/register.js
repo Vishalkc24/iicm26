@@ -103,6 +103,53 @@
     if (!quiet) { var i = $("input", r); if (i) i.focus({ preventScroll: false }); }
   }
 
+
+  /* ---- Phone: +91 and ten single-digit boxes (Indian mobile numbers) ---- */
+  function initPhone(box) {
+    var hid = document.createElement("input"); hid.type = "hidden"; hid.name = box.dataset.name; box.appendChild(hid);
+    var cc = document.createElement("span"); cc.className = "phone__cc"; cc.textContent = "+91"; box.appendChild(cc);
+    var wrap = document.createElement("div"); wrap.className = "phone__boxes"; box.appendChild(wrap);
+    var cells = [];
+    for (var i = 0; i < 10; i++) {
+      var c = document.createElement("input");
+      c.type = "text"; c.inputMode = "numeric"; c.maxLength = 1; c.required = true; c.autocomplete = "off";
+      c.pattern = i === 0 ? "[6-9]" : "[0-9]"; c.setAttribute("aria-label", "Digit " + (i + 1) + " of 10");
+      wrap.appendChild(c); cells.push(c);
+    }
+    function sync() { hid.value = cells.map(function (x) { return x.value; }).join(""); }
+    function fill(s, from) {
+      s = String(s || "").replace(/\D/g, "");
+      if (s.length > 10 && from === 0) s = s.slice(-10);
+      for (var k = 0; k < s.length && from + k < 10; k++) cells[from + k].value = s.charAt(k);
+      sync();
+      var nx = Math.min(from + s.length, 9); cells[nx].focus();
+    }
+    cells.forEach(function (c, i) {
+      c.addEventListener("input", function () {
+        var d = c.value.replace(/\D/g, "");
+        if (d.length > 1) { c.value = ""; fill(d, i); } else { c.value = d; sync(); if (d && i < 9) cells[i + 1].focus(); }
+        c.classList.remove("is-invalid");
+      });
+      c.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !c.value && i > 0) { cells[i - 1].value = ""; cells[i - 1].focus(); sync(); e.preventDefault(); }
+        else if (e.key === "ArrowLeft" && i > 0) { cells[i - 1].focus(); e.preventDefault(); }
+        else if (e.key === "ArrowRight" && i < 9) { cells[i + 1].focus(); e.preventDefault(); }
+      });
+      c.addEventListener("paste", function (e) {
+        var t = (e.clipboardData || window.clipboardData).getData("text");
+        e.preventDefault(); fill(t, 0);
+        cells[9].dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      c.addEventListener("focus", function () { c.select(); });
+    });
+    box.setPhone = function (v) {
+      var s = String(v || "").replace(/\D/g, "").slice(-10);
+      cells.forEach(function (x, i) { x.value = s.charAt(i) || ""; }); sync();
+    };
+  }
+  $$(".phone").forEach(initPhone);
+  function setPhone(name, v) { var b = $('.phone[data-name="' + name + '"]'); if (b) b.setPhone(v); }
+
   /* ---- Collect / restore ---- */
   function val(n) { var f = form.elements[n]; return f ? f.value.trim() : ""; }
   function collect() {
@@ -130,6 +177,7 @@
       aDt: d.arrival && d.arrival.dt, aTrain: d.arrival && d.arrival.train, aStation: d.arrival && d.arrival.station,
       dDt: d.departure && d.departure.dt, dTrain: d.departure && d.departure.train, dStation: d.departure && d.departure.station };
     Object.keys(map).forEach(function (k) { if (form.elements[k] && map[k]) form.elements[k].value = map[k]; });
+    setPhone("hPhone", map.hPhone); setPhone("cPhone", map.cPhone);
     mgrWrap.innerHTML = ""; stuWrap.innerHTML = "";
     (d.managers && d.managers.length ? d.managers : [{}]).forEach(function (m) { mgrWrap.appendChild(mgrRow(m)); });
     (d.students && d.students.length ? d.students : [{}]).forEach(function (s) { stuWrap.appendChild(stuRow(s)); });
@@ -166,7 +214,8 @@
       if (bad && !firstBad) firstBad = f;
     });
     if (firstBad) {
-      showErr(firstBad.validity.patternMismatch ? "Please enter a valid phone number (10–15 digits)." :
+      showErr(firstBad.closest(".phone") ? "Please enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9)." :
+              firstBad.validity.patternMismatch ? "Please check the highlighted field." :
               firstBad.validity.typeMismatch ? "Please enter a valid email address." : "Please fill in all the required fields.");
       firstBad.focus();
       return false;
