@@ -26,7 +26,7 @@ window.IICM = {
     { title: "Wall Painting", icon: "brush",  cat: "art",
       when: "20 Dec, 2:00 PM  →  23 Dec, 8:00 AM" },
     { title: "Photography",   icon: "camera", cat: "art",
-      when: "Starts on Day 1 and continues through Day 3", venue: "Small hall" }
+      when: "Starts on Day 1 and continues through Day 4 (closing day)", venue: "Small hall" }
   ],
 
   events: [
